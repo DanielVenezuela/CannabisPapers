@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Bandeja de revisión | Cannabis Papers</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="review.js" defer></script>
+</head>
+<body>
+    <div class="site-bar">
+        <header class="brand">
+            <a href="index.html">Cannabis Papers</a>
+        </header>
+        <nav aria-label="Navegación">
+            <ul>
+                <li><a href="index.html">Volver a portada</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <main class="page-shell review-page">
+        <div class="section-heading">
+            <p class="eyebrow">SALA DE REDACCIÓN</p>
+            <h1>Bandeja de revisión</h1>
+            <p>Revisa las noticias encontradas durante las últimas 24 horas. Tú decides qué seleccionar y redactas los resúmenes en español e inglés.</p>
+        </div>
+
+        <aside class="review-notice">
+            <p><strong>Solo para revisión:</strong> aquí se guardan titulares, fuente y enlace, no el texto completo ni imágenes del artículo. Comprueba la noticia original y los permisos antes de republicar. La selección y tus borradores se guardan únicamente en este navegador.</p>
+            <p>La bandeja de GitHub Pages es pública para quien tenga el enlace; “noindex” no la protege con contraseña. No guardes aquí información confidencial.</p>
+            <p>Datos abiertos de descubrimiento: <a href="https://www.gdeltproject.org/about.html#termsofuse" target="_blank" rel="noopener noreferrer">GDELT y sus condiciones de uso</a>. Cada noticia enlaza con su medio original.</p>
+        </aside>
+
+        <div class="review-controls">
+            <label for="status-filter">Mostrar</label>
+            <select id="status-filter">
+                <option value="all">Todas</option>
+                <option value="pending">Pendientes</option>
+                <option value="selected">Seleccionadas</option>
+                <option value="discarded">Descartadas</option>
+            </select>
+            <p id="item-count" aria-live="polite"></p>
+        </div>
+
+        <p id="review-status" class="review-status" role="status" aria-live="polite">Cargando noticias…</p>
+        <div id="news-list" class="review-list"></div>
+    </main>
+
+    <footer>
+        <p><strong>Cannabis Papers</strong> · La bandeja no publica noticias automáticamente.</p>
+    </footer>
+</body>
+</html>
