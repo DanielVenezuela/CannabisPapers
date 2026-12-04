@@ -1,0 +1,7 @@
+{
+  "provider": "GDELT",
+  "provider_url": "https://www.gdeltproject.org/",
+  "updated_at": null,
+  "search_window_hours": 24,
+  "items": []
+}
