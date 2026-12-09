@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
-    <title>Bandeja de revisión | Cannabis Papers</title>
+    <title>Research review | Cannabis Papers</title>
     <link rel="stylesheet" href="styles.css">
     <script src="review.js" defer></script>
 </head>
@@ -13,43 +13,43 @@
         <header class="brand">
             <a href="index.html">Cannabis Papers</a>
         </header>
-        <nav aria-label="Navegación">
+        <nav aria-label="Main navigation">
             <ul>
-                <li><a href="index.html">Volver a portada</a></li>
+                <li><a href="index.html">Back to home</a></li>
             </ul>
         </nav>
     </div>
 
     <main class="page-shell review-page">
         <div class="section-heading">
-            <p class="eyebrow">SALA DE REDACCIÓN</p>
-            <h1>Bandeja de revisión</h1>
-            <p>Revisa las noticias encontradas durante las últimas 24 horas. Tú decides qué seleccionar y redactas los resúmenes en español e inglés.</p>
+            <p class="eyebrow">EDITORIAL WORKSPACE</p>
+            <h1>Research review inbox</h1>
+            <p>Review recent English-language cannabis research papers, check each original source, and edit an English working summary.</p>
         </div>
 
         <aside class="review-notice">
-            <p><strong>Solo para revisión:</strong> aquí se guardan titulares, fuente y enlace, no el texto completo ni imágenes del artículo. Comprueba la noticia original y los permisos antes de republicar. La selección y tus borradores se guardan únicamente en este navegador.</p>
-            <p>La bandeja de GitHub Pages es pública para quien tenga el enlace; “noindex” no la protege con contraseña. No guardes aquí información confidencial.</p>
-            <p>Datos abiertos de descubrimiento: <a href="https://www.gdeltproject.org/about.html#termsofuse" target="_blank" rel="noopener noreferrer">GDELT y sus condiciones de uso</a>. Cada noticia enlaza con su medio original.</p>
+            <p><strong>Review only — nothing is published automatically.</strong> Paper titles, source links, citation metadata, and working drafts are provided for editorial review. The draft summary is a neutral starting point, not a report of study findings. Verify the paper and write an original summary before publication.</p>
+            <p>Editorial selections and drafts are stored only in this browser. This GitHub Pages review page is public to anyone with its URL; “noindex” is not password protection.</p>
+            <p>Research discovery: <a href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank" rel="noopener noreferrer">PubMed / NCBI</a>, <a href="https://europepmc.org/" target="_blank" rel="noopener noreferrer">Europe PMC</a>, <a href="https://openalex.org/" target="_blank" rel="noopener noreferrer">OpenAlex</a>, <a href="https://www.semanticscholar.org/" target="_blank" rel="noopener noreferrer">Semantic Scholar</a>, <a href="https://core.ac.uk/" target="_blank" rel="noopener noreferrer">CORE</a>, and <a href="https://arxiv.org/" target="_blank" rel="noopener noreferrer">arXiv</a>. Illustrative photos come from <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>; check the individual image license and attribution shown with each image.</p>
         </aside>
 
         <div class="review-controls">
-            <label for="status-filter">Mostrar</label>
+            <label for="status-filter">Show</label>
             <select id="status-filter">
-                <option value="all">Todas</option>
-                <option value="pending">Pendientes</option>
-                <option value="selected">Seleccionadas</option>
-                <option value="discarded">Descartadas</option>
+                <option value="all">All</option>
+                <option value="pending">Pending</option>
+                <option value="selected">Selected</option>
+                <option value="discarded">Discarded</option>
             </select>
             <p id="item-count" aria-live="polite"></p>
         </div>
 
-        <p id="review-status" class="review-status" role="status" aria-live="polite">Cargando noticias…</p>
+        <p id="review-status" class="review-status" role="status" aria-live="polite">Loading research papers…</p>
         <div id="news-list" class="review-list"></div>
     </main>
 
     <footer>
-        <p><strong>Cannabis Papers</strong> · La bandeja no publica noticias automáticamente.</p>
+        <p><strong>Cannabis Papers</strong> · Editorial review only; approval does not publish an article.</p>
     </footer>
 </body>
 </html>

@@ -1,14 +1,27 @@
 # Cannabis Papers
 
-The site includes a daily news-discovery inbox. It searches GDELT for English- and Spanish-language cannabis coverage from the previous 24 hours and saves at most 20 article titles, publication domains, dates, and source links to `data/news.json`. It does not download article text or images.
+The daily research inbox searches for recent English-language cannabis papers published in the previous 90 days. It queries PubMed / NCBI E-utilities, Europe PMC, OpenAlex, Semantic Scholar, CORE, and arXiv; merges duplicate records by DOI or paper identifier; and ranks up to 20 results using citation counts and appearances across providers. Research metadata and source links are saved in `data/news.json`.
+
+The inbox also requests an illustrative image from the Wikimedia Commons API for each result. Commons files are free to reuse under the individual license shown with the image, but some require attribution or share-alike terms. The review card links to the original file page and license; verify these terms before reuse. No paid image API or API key is required.
+
+## Run locally
+
+```powershell
+python scripts/fetch_news.py
+python -m http.server 8000
+```
+
+Open `http://localhost:8000/review.html` to review the research inbox.
 
 ## Publish with GitHub Pages
 
 1. Put this folder in a GitHub repository and push it to GitHub.
 2. In the repository, open **Settings → Pages** and set the build source to **GitHub Actions**.
-3. Open **Actions → Daily cannabis news → Run workflow** once to fetch up to 20 headlines and deploy the site.
-4. Open `review.html` on the deployed site to review results. The scheduled job checks at 06:00 and 07:00 UTC and runs only when it is 08:00 in Madrid, accounting for daylight-saving time.
+3. Open **Actions → Daily cannabis research → Run workflow** to fetch and deploy the latest papers.
+4. Open `review.html` on the deployed site. The scheduled job checks at 06:00 and 07:00 UTC and runs only when it is 08:00 in Madrid, accounting for daylight-saving time.
 
-The review page lets you save Spanish and English summaries, select or discard a story, and copy a summary with its source link. These editorial decisions are stored only in the current browser and do not sync between devices. The workflow never publishes a selected story automatically. GitHub Pages is public; the review page is not password-protected.
+All interface copy and generated working drafts are in English. Drafts are deliberately neutral: they identify the paper but do not claim study findings. Read the original paper, verify its findings and limitations, and write an original summary before publication. Source records link back to the scholarly provider; citation counts and discovery coverage are ranking signals, not a quality assessment.
 
-GDELT data is open for reuse with attribution. The original article remains the publisher's work: check its terms and permissions before republishing, write an original summary, and credit/link to the original source.
+The review page stores editorial selections and drafts only in the current browser. GitHub Pages is public, and the review page is not password-protected. Nothing is published automatically: selecting a paper is not a publishing action. A later publishing workflow will need a protected editorial store and an explicit approval-to-publish step.
+
+Optional `CORE_API_KEY` and `SEMANTIC_SCHOLAR_API_KEY` GitHub Actions secrets are supported to use provider credentials and their associated quotas. The search also works without these secrets. `tzdata` is used for the Madrid schedule on systems without an IANA timezone database.

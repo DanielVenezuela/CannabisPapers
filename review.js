@@ -6,6 +6,7 @@ const statusFilter = document.querySelector("#status-filter");
 
 let items = [];
 let storageErrorMessage = "";
+let discoveryProvider = "academic research APIs";
 let decisions = loadDecisions();
 
 function loadDecisions() {
@@ -18,7 +19,7 @@ function loadDecisions() {
 		return parsed;
 	} catch (error) {
 		console.error("Could not read saved editorial decisions.", error);
-		storageErrorMessage = "No se pudieron leer las decisiones guardadas en este navegador.";
+		storageErrorMessage = "Could not read saved decisions from this browser.";
 		return {};
 	}
 }
@@ -28,7 +29,7 @@ function saveDecisions() {
 		localStorage.setItem(STORAGE_KEY, JSON.stringify(decisions));
 	} catch (error) {
 		console.error("Could not save editorial decisions.", error);
-		storageErrorMessage = "No se pudieron guardar los cambios. Revisa el almacenamiento del navegador.";
+		storageErrorMessage = "Could not save changes. Check this browser's storage settings.";
 		return false;
 	}
 	storageErrorMessage = "";
@@ -61,37 +62,77 @@ function getStatus(item) {
 
 function formatDate(value) {
 	if (!value) {
-		return "Fecha no disponible";
+		return "Date unavailable";
 	}
 	const date = new Date(value);
 	return Number.isNaN(date.getTime())
-		? "Fecha no disponible"
-		: date.toLocaleString("es-ES", { dateStyle: "medium", timeStyle: "short" });
+		? "Date unavailable"
+		: date.toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" });
 }
 
 function createStoryLink(item) {
 	const linkUrl = safeHttpsUrl(item.url);
 	if (!linkUrl) {
-		return makeElement("p", "review-error", "El enlace de esta noticia no es válido.");
+		return makeElement("p", "review-error", "This paper's source link is invalid.");
 	}
-	const link = makeElement("a", "review-source-link", item.source || "Abrir fuente original");
+	const link = makeElement("a", "review-source-link", `Read paper at ${item.source || "source"}`);
 	link.href = linkUrl;
 	link.target = "_blank";
 	link.rel = "noopener noreferrer";
 	return link;
 }
 
+function createImageCredit(image) {
+	const credit = makeElement("p", "review-image-credit");
+	const artist = image.credit || "Wikimedia Commons contributor";
+	credit.append(document.createTextNode(`Illustrative image: ${artist} · `));
+
+	const pageUrl = safeHttpsUrl(image.page_url);
+	const pageLink = makeElement("a", "", "image source");
+	if (pageUrl) {
+		pageLink.href = pageUrl;
+		pageLink.target = "_blank";
+		pageLink.rel = "noopener noreferrer";
+		credit.append(pageLink, document.createTextNode(" · "));
+	}
+
+	const licenseUrl = safeHttpsUrl(image.license_url);
+	const licenseText = image.license || "License details";
+	if (licenseUrl) {
+		const licenseLink = makeElement("a", "", licenseText);
+		licenseLink.href = licenseUrl;
+		licenseLink.target = "_blank";
+		licenseLink.rel = "noopener noreferrer";
+		credit.append(licenseLink);
+	} else {
+		credit.append(document.createTextNode(licenseText));
+	}
+	return credit;
+}
+
+function createPaperImage(item) {
+	const imageUrl = safeHttpsUrl(item.image?.url);
+	if (!imageUrl) {
+		return null;
+	}
+	const figure = makeElement("figure", "review-image");
+	const image = makeElement("img");
+	image.src = imageUrl;
+	image.alt = item.image.alt || "Illustrative cannabis research image";
+	image.loading = "lazy";
+	figure.append(image, createImageCredit(item.image));
+	return figure;
+}
+
 function updateItem(item, card, status) {
-	const spanishSummary = card.querySelector('[name="summary-es"]').value.trim();
-	const englishSummary = card.querySelector('[name="summary-en"]').value.trim();
+	const summary = card.querySelector('[name="summary-en"]').value.trim();
 	const previous = decisions[item.url] || {};
 	decisions[item.url] = {
 		status: status || previous.status || "pending",
-		summaryEs: spanishSummary,
-		summaryEn: englishSummary,
+		summaryEn: summary,
 	};
 	if (saveDecisions()) {
-		reviewStatus.textContent = "Cambios guardados en este navegador.";
+		reviewStatus.textContent = "Changes saved in this browser.";
 		renderItems();
 	}
 }
@@ -109,71 +150,81 @@ function createCard(item) {
 	card.dataset.itemUrl = item.url;
 
 	const header = makeElement("div", "review-item-header");
-	const title = makeElement("h2", "", item.title || "Noticia sin título");
+	const title = makeElement("h2", "", item.title || "Untitled paper");
 	const statusLabels = {
-		pending: "Pendiente",
-		selected: "Seleccionada",
-		discarded: "Descartada",
+		pending: "Pending",
+		selected: "Selected",
+		discarded: "Discarded",
 	};
 	const badge = makeElement("span", `review-badge ${getStatus(item)}`, statusLabels[getStatus(item)]);
 	header.append(title, badge);
 	card.append(header);
 
-	const metadata = makeElement("p", "review-metadata", `${item.article_language || item.search_language || ""} · ${formatDate(item.published_at)}`);
-	card.append(metadata, createStoryLink(item));
+	const metadata = [
+		item.source || "",
+		item.journal || "",
+		formatDate(item.published_at),
+		Number.isFinite(item.citation_count) ? `${item.citation_count} citations` : "",
+	].filter(Boolean).join(" · ");
+	card.append(makeElement("p", "review-metadata", metadata), createStoryLink(item));
+	if (item.image) {
+		const image = createPaperImage(item);
+		if (image) {
+			card.append(image);
+		}
+	}
+	if (item.authors) {
+		card.append(makeElement("p", "review-metadata", `Authors: ${item.authors}`));
+	}
+	if (item.sources?.length > 1) {
+		card.append(makeElement("p", "review-metadata", `Also indexed by: ${item.sources.join(", ")}`));
+	}
 
 	const fields = makeElement("div", "review-draft-fields");
 	const saved = decisions[item.url] || {};
-	[
-		["summary-es", "Resumen original en español", saved.summaryEs || ""],
-		["summary-en", "Original summary in English", saved.summaryEn || ""],
-	].forEach(([name, labelText, value]) => {
-		const label = makeElement("label", "", labelText);
-		const textarea = makeElement("textarea");
-		textarea.name = name;
-		textarea.rows = 4;
-		textarea.maxLength = 1000;
-		textarea.placeholder = "Escribe un resumen factual y breve con tus propias palabras.";
-		textarea.value = value;
-		label.append(textarea);
-		fields.append(label);
-	});
+	const summary = makeElement("textarea");
+	summary.name = "summary-en";
+	summary.rows = 5;
+	summary.maxLength = 1000;
+	summary.placeholder = "Write a concise, factual English summary in your own words.";
+	summary.value = Object.prototype.hasOwnProperty.call(saved, "summaryEn")
+		? saved.summaryEn
+		: item.draft_summary || "";
+	const label = makeElement("label", "", "Working summary in English — verify and rewrite before publication");
+	label.append(summary);
+	fields.append(label);
 	card.append(fields);
 
 	const actions = makeElement("div", "review-actions");
-	addButton(actions, "Guardar borrador", "button secondary", () => updateItem(item, card));
-	addButton(actions, "Seleccionar", "button", () => updateItem(item, card, "selected"));
-	addButton(actions, "Descartar", "button secondary", () => updateItem(item, card, "discarded"));
-	addButton(actions, "Copiar resumen y cita", "button secondary", async () => {
-		const spanishSummary = card.querySelector('[name="summary-es"]').value.trim();
-		const englishSummary = card.querySelector('[name="summary-en"]').value.trim();
-		if (!spanishSummary && !englishSummary) {
-			reviewStatus.textContent = "Escribe un resumen antes de copiarlo.";
+	addButton(actions, "Save draft", "button secondary", () => updateItem(item, card));
+	addButton(actions, "Select", "button", () => updateItem(item, card, "selected"));
+	addButton(actions, "Discard", "button secondary", () => updateItem(item, card, "discarded"));
+	addButton(actions, "Copy summary and citation", "button secondary", async () => {
+		const summaryText = summary.value.trim();
+		if (!summaryText) {
+			reviewStatus.textContent = "Write a summary before copying it.";
 			return;
 		}
 		const previous = decisions[item.url] || {};
-		decisions[item.url] = {
-			status: previous.status || "pending",
-			summaryEs: spanishSummary,
-			summaryEn: englishSummary,
-		};
+		decisions[item.url] = { status: previous.status || "pending", summaryEn: summaryText };
 		if (!saveDecisions()) {
 			return;
 		}
-		const summary = [
-			`Titular original: ${item.title}`,
-			spanishSummary ? `ES: ${spanishSummary}` : "",
-			englishSummary ? `EN: ${englishSummary}` : "",
-			`Fuente: ${item.source || "Medio original"}`,
-			`Enlace: ${item.url}`,
-			"Datos de búsqueda: GDELT (https://www.gdeltproject.org/)",
+		const citation = [
+			item.title,
+			item.authors ? `Authors: ${item.authors}` : "",
+			item.journal ? `Journal: ${item.journal}` : "",
+			`Working summary: ${summaryText}`,
+			`Source: ${item.source || "Academic paper"}`,
+			`Paper: ${item.url}`,
+			`Discovery: ${discoveryProvider}`,
 		].filter(Boolean).join("\n\n");
 		try {
-			await navigator.clipboard.writeText(summary);
-			reviewStatus.textContent = "Resumen y atribución copiados.";
+			await navigator.clipboard.writeText(citation);
+			reviewStatus.textContent = "Summary and citation copied.";
 		} catch (error) {
 			console.error("Could not copy the selected summary.", error);
-			reviewStatus.textContent = "No se pudo copiar. Comprueba los permisos del portapapeles del navegador.";
+			reviewStatus.textContent = "Could not copy. Check this browser's clipboard permissions.";
 		}
 	});
 	card.append(actions);
@@ -184,13 +235,13 @@ function renderItems() {
 	const filter = statusFilter.value;
 	const visibleItems = items.filter((item) => filter === "all" || getStatus(item) === filter);
 	newsList.replaceChildren(...visibleItems.map(createCard));
-	itemCount.textContent = `${visibleItems.length} de ${items.length} noticias`;
+	itemCount.textContent = `${visibleItems.length} of ${items.length} papers`;
 	if (storageErrorMessage) {
 		reviewStatus.textContent = storageErrorMessage;
 	} else if (items.length === 0) {
-		reviewStatus.textContent = "Todavía no hay resultados. Ejecuta la búsqueda manual desde GitHub Actions o espera a la próxima actualización.";
+		reviewStatus.textContent = "No papers yet. Run the research search from GitHub Actions or wait for the next update.";
 	} else if (visibleItems.length === 0) {
-		reviewStatus.textContent = "No hay noticias para este filtro.";
+		reviewStatus.textContent = "No papers match this filter.";
 	}
 }
 
@@ -198,21 +249,24 @@ async function loadNews() {
 	try {
 		const response = await fetch("data/news.json", { cache: "no-store" });
 		if (!response.ok) {
-			throw new Error(`News data request failed with status ${response.status}`);
+			throw new Error(`Research data request failed with status ${response.status}`);
 		}
 		const data = await response.json();
 		if (!Array.isArray(data.items)) {
-			throw new Error("News data has an invalid format.");
+			throw new Error("Research data has an invalid format.");
+		}
+		if (typeof data.provider === "string") {
+			discoveryProvider = data.provider;
 		}
 		items = data.items.filter((item) => item && typeof item.url === "string" && safeHttpsUrl(item.url));
 		renderItems();
 		if (data.updated_at && !storageErrorMessage) {
-			reviewStatus.textContent = `Última búsqueda: ${formatDate(data.updated_at)}.`;
+			reviewStatus.textContent = `Last search: ${formatDate(data.updated_at)}.`;
 		}
 	} catch (error) {
-		console.error("Could not load the news inbox.", error);
+		console.error("Could not load the research inbox.", error);
 		if (!storageErrorMessage) {
-			reviewStatus.textContent = "No se pudieron cargar las noticias. Comprueba que la búsqueda diaria se haya ejecutado.";
+			reviewStatus.textContent = "Could not load papers. Check whether the scheduled search has run.";
 		}
 	}
 }
