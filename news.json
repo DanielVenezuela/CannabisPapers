@@ -1,0 +1,565 @@
+{
+  "provider": "Academic research APIs",
+  "provider_sources": [
+    "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/",
+    "https://api.openalex.org/works",
+    "https://api.semanticscholar.org/graph/v1/paper/search",
+    "https://api.core.ac.uk/v3/search/works/",
+    "https://export.arxiv.org/api/query",
+    "https://commons.wikimedia.org/w/api.php"
+  ],
+  "image_provider": "Wikimedia Commons",
+  "updated_at": "2026-12-09T09:41:58.053124Z",
+  "search_window_days": 90,
+  "items": [
+    {
+      "title": "Pharmacological Smoking Cessation Interventions in People with Cannabis, Opioid, or Stimulant Use Disorders: A Systematic Review.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43147706/",
+      "source": "OpenAlex; PubMed",
+      "sources": [
+        "OpenAlex",
+        "PubMed"
+      ],
+      "published_at": "2026-12-07T00:00:00Z",
+      "article_language": "English",
+      "journal": "Nicotine & tobacco research : official journal of the Society for Research on Nicotine and Tobacco",
+      "authors": "Nicole Brar; Imamhulhaq Brula; Dylan H Ballard; Brittany Musselwhite; Gopalkumar Rakesh",
+      "doi": "10.1093/ntr/ntag275",
+      "identifiers": {
+        "pmid": "43147706",
+        "openalex": "https://openalex.org/W7139046693"
+      },
+      "citation_count": 0,
+      "draft_summary": "A research paper titled “Pharmacological Smoking Cessation Interventions in People with Cannabis, Opioid, or Stimulant Use Disorders: A Systematic Review.” was published in Nicotine & tobacco research : official journal of the Society for Research on Nicotine and Tobacco on 2026-12-07. Read the linked paper to verify its findings and limitations before writing a news report.",
+      "importance_score": 20,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/%22Cannabis_sativa%22_Plant.jpg/960px-%22Cannabis_sativa%22_Plant.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page_url": "https://commons.wikimedia.org/wiki/File:%22Cannabis_sativa%22_Plant.jpg",
+        "alt": "\"Cannabis sativa\" Plant",
+        "credit": "Humoyun Mehridinov",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    {
+      "title": "Label-Free Electrochemical Microfluidic Aptamer-Based Multiplexed Biosensor Array for the Simultaneous Detection of Δ9-THC and CBD in Saliva.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43145816/",
+      "source": "OpenAlex; PubMed",
+      "sources": [
+        "OpenAlex",
+        "PubMed"
+      ],
+      "published_at": "2026-12-06T00:00:00Z",
+      "article_language": "English",
+      "journal": "Small methods",
+      "authors": "László Kékedy-Nagy; Zhiyang Deng; Steve C C Shih",
+      "doi": "10.1002/smtd.71282",
+      "identifiers": {
+        "pmid": "43145816",
+        "openalex": "https://openalex.org/W7247697392"
+      },
+      "citation_count": 0,
+      "draft_summary": "A research paper titled “Label-Free Electrochemical Microfluidic Aptamer-Based Multiplexed Biosensor Array for the Simultaneous Detection of Δ9-THC and CBD in Saliva.” was published in Small methods on 2026-12-06. Read the linked paper to verify its findings and limitations before writing a news report.",
+      "importance_score": 20,
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/293_Cannabis_sativa_L.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "page_url": "https://commons.wikimedia.org/wiki/File:293_Cannabis_sativa_L.jpg",
+        "alt": "293 Cannabis sativa L",
+        "credit": "Amédée Masclef",
+        "license": "Public domain",
+        "license_url": ""
+      }
+    },
+    {
+      "title": "Childhood trauma may be related to cannabis use and cigarette smoking in patients with schizophrenia and their unaffected siblings: Results from the Turkish site of the EU-GEI study.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43144632/",
+      "source": "OpenAlex; PubMed",
+      "sources": [
+        "OpenAlex",
+        "PubMed"
+      ],
+      "published_at": "2026-12-06T00:00:00Z",
+      "article_language": "English",
+      "journal": "Child abuse & neglect",
+      "authors": "Handan Noyan; Meram Can Saka; Cem Atabaşoğlu; Köksal Alptekin; Güvem Gümüş-Akay; Sinan Gülöksüz; Gülşah Karadayı; Elçin Akturan; Berna Akdede; Tolga Binbay; Halis Ulaş; Vesile Altınyazar; Berna Yalınçetin; Burçin Cihan; Haldun Soygür; Eylem Şahin Cankurtaran; Semra Ulusoy Kaymak; Bart P F Rutten; Jim van Os; Alp Üçok",
+      "doi": "10.1016/j.chiabu.2026.108445",
+      "identifiers": {
+        "pmid": "43144632",
+        "openalex": "https://openalex.org/W7246700584"
+      },
+      "citation_count": 0,
+      "draft_summary": "A research paper titled “Childhood trauma may be related to cannabis use and cigarette smoking in patients with schizophrenia and their unaffected siblings: Results from the Turkish site of the EU-GEI study.” was published in Child abuse & neglect on 2026-12-06. Read the linked paper to verify its findings and limitations before writing a news report.",
+      "importance_score": 20,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Cannabis_indica_plant_IMGP3337.jpg/960px-Cannabis_indica_plant_IMGP3337.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Cannabis_indica_plant_IMGP3337.jpg",
+        "alt": "Cannabis indica plant IMGP3337",
+        "credit": "Nikodem Nijaki",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    {
+      "title": "Sex-Specific Disruption in Neurodevelopment Following Adolescent Exposure to Alcohol and Cannabis.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43130957/",
+      "source": "CORE; PubMed",
+      "sources": [
+        "CORE",
+        "PubMed"
+      ],
+      "published_at": "2026-12-03T00:00:00Z",
+      "article_language": "English",
+      "journal": "Neuroscience bulletin",
+      "authors": "Bryce Axe; Deepti Athreya; Trisha Nelson; Trisha Musku; Shreyas Balaji; Anna Moore; Anna Brettler; Saagar Shah; Md Taufiq Nasseef; Atul Phadke; Richard Ortiz; Praveen P Kulkarni; Craig F Ferris",
+      "doi": "10.1007/s12264-026-01751-x",
+      "identifiers": {
+        "pmid": "43130957",
+        "core": 465773164
+      },
+      "citation_count": 0,
+      "draft_summary": "A research paper titled “Sex-Specific Disruption in Neurodevelopment Following Adolescent Exposure to Alcohol and Cannabis.” was published in Neuroscience bulletin on 2026-12-03. Read the linked paper to verify its findings and limitations before writing a news report.",
+      "importance_score": 20,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Cannabis_sativa_%28K%C3%B6hler%29.jpg/960px-Cannabis_sativa_%28K%C3%B6hler%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Cannabis_sativa_(K%C3%B6hler).jpg",
+        "alt": "Cannabis sativa (Köhler)",
+        "credit": "Hermann Adolph Köhler (1834 - 1879)",
+        "license": "Public domain",
+        "license_url": ""
+      }
+    },
+    {
+      "title": "Problematic internet use among cannabis users: A cross-sectional study.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43153490/",
+      "source": "PubMed",
+      "sources": [
+        "PubMed"
+      ],
+      "published_at": "2026-12-08T00:00:00Z",
+      "article_language": "English",
+      "journal": "PloS one",
+      "authors": "Magaly Brodeur; Natalia Muñoz Gómez; Nathalie Carrier; Catherine Hudon; Didier Jutras-Aswad; Adèle Morvannou; Virginie Parent; Andrée-Anne Légaré",
+      "doi": "10.1371/journal.pone.0364413",
+      "identifiers": {
+        "pmid": "43153490"
+      },
+      "citation_count": 0,
+      "draft_summary": "A research paper titled “Problematic internet use among cannabis users: A cross-sectional study.” was published in PloS one on 2026-12-08. Read the linked paper to verify its findings and limitations before writing a news report.",
+      "importance_score": 10,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Cannabis_sativa_-_An_Illustrated_Textual_Study_on_Plants.gif/960px-Cannabis_sativa_-_An_Illustrated_Textual_Study_on_Plants.gif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Cannabis_sativa_-_An_Illustrated_Textual_Study_on_Plants.gif",
+        "alt": "Cannabis sativa - An Illustrated Textual Study on Plants",
+        "credit": "Wu Qijun (1789 - 1847)",
+        "license": "Public domain",
+        "license_url": ""
+      }
+    },
+    {
+      "title": "The impact of nicotine on blood and urine THC and its metabolites: a systematic review.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43149779/",
+      "source": "PubMed",
+      "sources": [
+        "PubMed"
+      ],
+      "published_at": "2026-12-08T00:00:00Z",
+      "article_language": "English",
+      "journal": "Psychopharmacology",
+      "authors": "J Migas; J Richards; J Matheson; R Besa; P Di Ciano",
+      "doi": "10.1007/s00213-026-07229-y",
+      "identifiers": {
+        "pmid": "43149779"
+      },
+      "citation_count": 0,
+      "draft_summary": "A research paper titled “The impact of nicotine on blood and urine THC and its metabolites: a systematic review.” was published in Psychopharmacology on 2026-12-08. Read the linked paper to verify its findings and limitations before writing a news report.",
+      "importance_score": 10,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Cannabis_sativa_001.JPG/960px-Cannabis_sativa_001.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Cannabis_sativa_001.JPG",
+        "alt": "Cannabis sativa 001",
+        "credit": "H. Zell",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    {
+      "title": "Memories of collective trauma, fear, and craving for cannabis and tobacco.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43150776/",
+      "source": "PubMed",
+      "sources": [
+        "PubMed"
+      ],
+      "published_at": "2026-12-07T00:00:00Z",
+      "article_language": "English",
+      "journal": "Anxiety, stress, and coping",
+      "authors": "Uri Lifshin; Vera Skvirsky; Rotem Flor; Maya Regev; Tslil Dvir; Maayan Marcus; Hila Avnit; Maayan Yacubovitz; Mario Mikulincer",
+      "doi": "10.1080/10615806.2026.2774200",
+      "identifiers": {
+        "pmid": "43150776"
+      },
+      "citation_count": 0,
+      "draft_summary": "A research paper titled “Memories of collective trauma, fear, and craving for cannabis and tobacco.” was published in Anxiety, stress, and coping on 2026-12-07. Read the linked paper to verify its findings and limitations before writing a news report.",
+      "importance_score": 10,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Cannabis_sativa_13.jpg/960px-Cannabis_sativa_13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Cannabis_sativa_13.jpg",
+        "alt": "Cannabis sativa 13",
+        "credit": "Thakur13",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    {
+      "title": "Does Prior Behavior Matter? Avoidance vs. Harm Reduction Messages and Intentions to Drive Under the Influence of Cannabis (DUIC).",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43149549/",
+      "source": "PubMed",
+      "sources": [
+        "PubMed"
+      ],
+      "published_at": "2026-12-07T00:00:00Z",
+      "article_language": "English",
+      "journal": "Journal of health communication",
+      "authors": "Nehama Lewis; Ayelet Har-Even; Sharon R Sznitman",
+      "doi": "10.1080/10810730.2026.2772894",
+      "identifiers": {
+        "pmid": "43149549"
+      },
+      "citation_count": 0,
+      "draft_summary": "A research paper titled “Does Prior Behavior Matter? Avoidance vs. Harm Reduction Messages and Intentions to Drive Under the Influence of Cannabis (DUIC).” was published in Journal of health communication on 2026-12-07. Read the linked paper to verify its findings and limitations before writing a news report.",
+      "importance_score": 10,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Cannabis_sativa_Koehler_drawing.jpg/960px-Cannabis_sativa_Koehler_drawing.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Cannabis_sativa_Koehler_drawing.jpg",
+        "alt": "Cannabis sativa Koehler drawing",
+        "credit": "Walther Otto Müller",
+        "license": "Public domain",
+        "license_url": ""
+      }
+    },
+    {
+      "title": "Corrigendum to \"Low-level urinary cannabinoid findings after controlled administration of hemp seed products in Türkiye: Interpretive value of Δ8-/Δ9-THC-COOH patterns\" [Forensic Sci. Int. 387 (2026) 113053].",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43149417/",
+      "source": "PubMed",
+      "sources": [
+        "PubMed"
+      ],
+      "published_at": "2026-12-07T00:00:00Z",
+      "article_language": "English",
+      "journal": "Forensic science international",
+      "authors": "Hatice Soyturk; Ismail Ethem Goren; Asli Atasoy Aydin; Nebile Daglioglu",
+      "doi": "10.1016/j.forsciint.2026.113216",
+      "identifiers": {
+        "pmid": "43149417"
+      },
+      "citation_count": 0,
+      "draft_summary": "A research paper titled “Corrigendum to \"Low-level urinary cannabinoid findings after controlled administration of hemp seed products in Türkiye: Interpretive value of Δ8-/Δ9-THC-COOH patterns\" [Forensic Sci. Int. 387 (2026) 113053].” was published in Forensic science international on 2026-12-07. Read the linked paper to verify its findings and limitations before writing a news report.",
+      "importance_score": 10,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Cannabis_sativa_Mann.jpg/960px-Cannabis_sativa_Mann.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Cannabis_sativa_Mann.jpg",
+        "alt": "Cannabis sativa Mann",
+        "credit": "Johann Gottlieb Mann, digitized by Loyola University New Orleans",
+        "license": "Public domain",
+        "license_url": ""
+      }
+    },
+    {
+      "title": "Real-world effectiveness and safety of Cannabis sativa-derived medicinal products for chronic pain: a systematic review and meta-analysis of prospective observational studies.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43136167/",
+      "source": "PubMed",
+      "sources": [
+        "PubMed"
+      ],
+      "published_at": "2026-12-07T00:00:00Z",
+      "article_language": "English",
+      "journal": "Scandinavian journal of pain",
+      "authors": "Joshua Aviram; Yulia Gendler",
+      "doi": "10.1515/sjpain-2026-0044",
+      "identifiers": {
+        "pmid": "43136167"
+      },
+      "citation_count": 0,
+      "draft_summary": "A research paper titled “Real-world effectiveness and safety of Cannabis sativa-derived medicinal products for chronic pain: a systematic review and meta-analysis of prospective observational studies.” was published in Scandinavian journal of pain on 2026-12-07. Read the linked paper to verify its findings and limitations before writing a news report.",
+      "importance_score": 10,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Cannabis_sativa_leaf_diagnostic_venation_2012_01_23_0829_c.jpg/960px-Cannabis_sativa_leaf_diagnostic_venation_2012_01_23_0829_c.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Cannabis_sativa_leaf_diagnostic_venation_2012_01_23_0829_c.jpg",
+        "alt": "Cannabis sativa leaf diagnostic venation 2012 01 23 0829 c",
+        "credit": "JonRichfield",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    {
+      "title": "Cannabinoid Receptor Heteromers: Molecular Mechanisms, Functional Implications, and Therapeutic Potential",
+      "url": "https://doi.org/10.3390/ijms272311085",
+      "source": "OpenAlex",
+      "sources": [
+        "OpenAlex"
+      ],
+      "published_at": "2026-12-07T00:00:00Z",
+      "article_language": "English",
+      "journal": "",
+      "authors": "",
+      "doi": "10.3390/ijms272311085",
+      "identifiers": {
+        "openalex": "https://openalex.org/W7237422061"
+      },
+      "citation_count": 0,
+      "draft_summary": "A research paper titled “Cannabinoid Receptor Heteromers: Molecular Mechanisms, Functional Implications, and Therapeutic Potential” was published on 2026-12-07. Read the linked paper to verify its findings and limitations before writing a news report.",
+      "importance_score": 10,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Cannabis_sativa_phenological_stages.png/960px-Cannabis_sativa_phenological_stages.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Cannabis_sativa_phenological_stages.png",
+        "alt": "Cannabis sativa phenological stages",
+        "credit": "Original authors (see source)",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0"
+      }
+    },
+    {
+      "title": "Data to Accompany \"Cannabis Exposure, Legalization, and the Spectrum of Adult Mental Illness in US States\"",
+      "url": "https://doi.org/10.17632/rfd2hpp78k",
+      "source": "OpenAlex",
+      "sources": [
+        "OpenAlex"
+      ],
+      "published_at": "2026-12-07T00:00:00Z",
+      "article_language": "English",
+      "journal": "",
+      "authors": "",
+      "doi": "10.17632/rfd2hpp78k",
+      "identifiers": {
+        "openalex": "https://openalex.org/W7247552262"
+      },
+      "citation_count": 0,
+      "draft_summary": "A research paper titled “Data to Accompany \"Cannabis Exposure, Legalization, and the Spectrum of Adult Mental Illness in US States\"” was published on 2026-12-07. Read the linked paper to verify its findings and limitations before writing a news report.",
+      "importance_score": 10,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Cannabis_sativa_plant_%281%29.JPG/960px-Cannabis_sativa_plant_%281%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Cannabis_sativa_plant_(1).JPG",
+        "alt": "Cannabis sativa plant (1)",
+        "credit": "Chmee2",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0"
+      }
+    },
+    {
+      "title": "The Potential of Composting and Anaerobic Digestion for the Sustainable Disposal of Seized Cannabis Plants",
+      "url": "https://doi.org/10.3390/su182312505",
+      "source": "OpenAlex",
+      "sources": [
+        "OpenAlex"
+      ],
+      "published_at": "2026-12-07T00:00:00Z",
+      "article_language": "English",
+      "journal": "",
+      "authors": "",
+      "doi": "10.3390/su182312505",
+      "identifiers": {
+        "openalex": "https://openalex.org/W7247593627"
+      },
+      "citation_count": 0,
+      "draft_summary": "A research paper titled “The Potential of Composting and Anaerobic Digestion for the Sustainable Disposal of Seized Cannabis Plants” was published on 2026-12-07. Read the linked paper to verify its findings and limitations before writing a news report.",
+      "importance_score": 10,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Cannabis_sativa_plant_%2810%29.JPG/960px-Cannabis_sativa_plant_%2810%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Cannabis_sativa_plant_(10).JPG",
+        "alt": "Cannabis sativa plant (10)",
+        "credit": "Chmee2",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0"
+      }
+    },
+    {
+      "title": "Hydrothermal conversion of industrial hemp waste into photoactive carbon nanodots for UVA-driven bacterial inactivation",
+      "url": "https://doi.org/10.1007/s41204-026-00636-8",
+      "source": "OpenAlex",
+      "sources": [
+        "OpenAlex"
+      ],
+      "published_at": "2026-12-07T00:00:00Z",
+      "article_language": "English",
+      "journal": "",
+      "authors": "",
+      "doi": "10.1007/s41204-026-00636-8",
+      "identifiers": {
+        "openalex": "https://openalex.org/W7247603077"
+      },
+      "citation_count": 0,
+      "draft_summary": "A research paper titled “Hydrothermal conversion of industrial hemp waste into photoactive carbon nanodots for UVA-driven bacterial inactivation” was published on 2026-12-07. Read the linked paper to verify its findings and limitations before writing a news report.",
+      "importance_score": 10,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Cannabis_sativa_plant_%2810%29.jpg/960px-Cannabis_sativa_plant_%2810%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Cannabis_sativa_plant_(10).jpg",
+        "alt": "Cannabis sativa plant (10)",
+        "credit": "I would appreciate being notified if you use my work outside Wikimedia.\nDo not copy this image illegally by ignoring the terms of the license below, as it is not in the public domain. If you would like special permission to use, license, or purchase the image please contact me to negotiate terms.\n\nMore of my work can be found in my personal gallery.",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    {
+      "title": "Survey 2026: Road safety: attitude and behaviour of the Swiss population towards cannabis in road traffic",
+      "url": "https://doi.org/10.13100/bfu.2.609.08.2026",
+      "source": "OpenAlex",
+      "sources": [
+        "OpenAlex"
+      ],
+      "published_at": "2026-12-07T00:00:00Z",
+      "article_language": "English",
+      "journal": "",
+      "authors": "",
+      "doi": "10.13100/bfu.2.609.08.2026",
+      "identifiers": {
+        "openalex": "https://openalex.org/W7247665067"
+      },
+      "citation_count": 0,
+      "draft_summary": "A research paper titled “Survey 2026: Road safety: attitude and behaviour of the Swiss population towards cannabis in road traffic” was published on 2026-12-07. Read the linked paper to verify its findings and limitations before writing a news report.",
+      "importance_score": 10,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Cannabis_sativa_plant_%2811%29.jpg/960px-Cannabis_sativa_plant_%2811%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Cannabis_sativa_plant_(11).jpg",
+        "alt": "Cannabis sativa plant (11)",
+        "credit": "I would appreciate being notified if you use my work outside Wikimedia.\nDo not copy this image illegally by ignoring the terms of the license below, as it is not in the public domain. If you would like special permission to use, license, or purchase the image please contact me to negotiate terms.\n\nMore of my work can be found in my personal gallery.",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    {
+      "title": "Varietal response of indigenous medicinal cannabis to temperature: effects on vegetative growth and floral biomass under controlled soilless conditions",
+      "url": "https://doi.org/10.1080/01904167.2026.2771438",
+      "source": "OpenAlex",
+      "sources": [
+        "OpenAlex"
+      ],
+      "published_at": "2026-12-07T00:00:00Z",
+      "article_language": "English",
+      "journal": "",
+      "authors": "",
+      "doi": "10.1080/01904167.2026.2771438",
+      "identifiers": {
+        "openalex": "https://openalex.org/W7247723346"
+      },
+      "citation_count": 0,
+      "draft_summary": "A research paper titled “Varietal response of indigenous medicinal cannabis to temperature: effects on vegetative growth and floral biomass under controlled soilless conditions” was published on 2026-12-07. Read the linked paper to verify its findings and limitations before writing a news report.",
+      "importance_score": 10,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Cannabis_sativa_plant_%2812%29.jpg/960px-Cannabis_sativa_plant_%2812%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Cannabis_sativa_plant_(12).jpg",
+        "alt": "Cannabis sativa plant (12)",
+        "credit": "I would appreciate being notified if you use my work outside Wikimedia.\nDo not copy this image illegally by ignoring the terms of the license below, as it is not in the public domain. If you would like special permission to use, license, or purchase the image please contact me to negotiate terms.\n\nMore of my work can be found in my personal gallery.",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    {
+      "title": "Detection and Prediction of Abiotic Stresses in Hemp Using Artificial Intelligence and Machine Learning",
+      "url": "https://doi.org/10.58830/ozgur.pub1647.c7142",
+      "source": "OpenAlex",
+      "sources": [
+        "OpenAlex"
+      ],
+      "published_at": "2026-12-07T00:00:00Z",
+      "article_language": "English",
+      "journal": "",
+      "authors": "",
+      "doi": "10.58830/ozgur.pub1647.c7142",
+      "identifiers": {
+        "openalex": "https://openalex.org/W7247723952"
+      },
+      "citation_count": 0,
+      "draft_summary": "A research paper titled “Detection and Prediction of Abiotic Stresses in Hemp Using Artificial Intelligence and Machine Learning” was published on 2026-12-07. Read the linked paper to verify its findings and limitations before writing a news report.",
+      "importance_score": 10,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Cannabis_sativa_plant_%2813%29.jpg/960px-Cannabis_sativa_plant_%2813%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Cannabis_sativa_plant_(13).jpg",
+        "alt": "Cannabis sativa plant (13)",
+        "credit": "I would appreciate being notified if you use my work outside Wikimedia.\nDo not copy this image illegally by ignoring the terms of the license below, as it is not in the public domain. If you would like special permission to use, license, or purchase the image please contact me to negotiate terms.\n\nMore of my work can be found in my personal gallery.",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    {
+      "title": "Cannabis Policy in Athletics: Regulatory Inconsistencies Across Federal, State, and Athletic Governing Bodies",
+      "url": "https://doi.org/10.13140/rg.2.2.12716.50563",
+      "source": "OpenAlex",
+      "sources": [
+        "OpenAlex"
+      ],
+      "published_at": "2026-12-07T00:00:00Z",
+      "article_language": "English",
+      "journal": "",
+      "authors": "",
+      "doi": "10.13140/rg.2.2.12716.50563",
+      "identifiers": {
+        "openalex": "https://openalex.org/W7247747922"
+      },
+      "citation_count": 0,
+      "draft_summary": "A research paper titled “Cannabis Policy in Athletics: Regulatory Inconsistencies Across Federal, State, and Athletic Governing Bodies” was published on 2026-12-07. Read the linked paper to verify its findings and limitations before writing a news report.",
+      "importance_score": 10,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Cannabis_sativa_plant_%2814%29.jpg/960px-Cannabis_sativa_plant_%2814%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Cannabis_sativa_plant_(14).jpg",
+        "alt": "Cannabis sativa plant (14)",
+        "credit": "I would appreciate being notified if you use my work outside Wikimedia.\nDo not copy this image illegally by ignoring the terms of the license below, as it is not in the public domain. If you would like special permission to use, license, or purchase the image please contact me to negotiate terms.\n\nMore of my work can be found in my personal gallery.",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    {
+      "title": "Perceived access from multiple sources: longitudinal effects on adolescent cannabis and alcohol use in reservation-based communities",
+      "url": "https://doi.org/10.1186/s12889-026-30719-9",
+      "source": "OpenAlex",
+      "sources": [
+        "OpenAlex"
+      ],
+      "published_at": "2026-12-07T00:00:00Z",
+      "article_language": "English",
+      "journal": "",
+      "authors": "",
+      "doi": "10.1186/s12889-026-30719-9",
+      "identifiers": {
+        "openalex": "https://openalex.org/W7247750569"
+      },
+      "citation_count": 0,
+      "draft_summary": "A research paper titled “Perceived access from multiple sources: longitudinal effects on adolescent cannabis and alcohol use in reservation-based communities” was published on 2026-12-07. Read the linked paper to verify its findings and limitations before writing a news report.",
+      "importance_score": 10,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Cannabis_sativa_plant_%2815%29.jpg/960px-Cannabis_sativa_plant_%2815%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Cannabis_sativa_plant_(15).jpg",
+        "alt": "Cannabis sativa plant (15)",
+        "credit": "I would appreciate being notified if you use my work outside Wikimedia.\nDo not copy this image illegally by ignoring the terms of the license below, as it is not in the public domain. If you would like special permission to use, license, or purchase the image please contact me to negotiate terms.\n\nMore of my work can be found in my personal gallery.",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    {
+      "title": "Cannabinoids and Sleep: From Clinical Evidence to Neurobiological Mechanisms",
+      "url": "https://doi.org/10.3390/molecules31234513",
+      "source": "OpenAlex",
+      "sources": [
+        "OpenAlex"
+      ],
+      "published_at": "2026-12-07T00:00:00Z",
+      "article_language": "English",
+      "journal": "",
+      "authors": "",
+      "doi": "10.3390/molecules31234513",
+      "identifiers": {
+        "openalex": "https://openalex.org/W7247769920"
+      },
+      "citation_count": 0,
+      "draft_summary": "A research paper titled “Cannabinoids and Sleep: From Clinical Evidence to Neurobiological Mechanisms” was published on 2026-12-07. Read the linked paper to verify its findings and limitations before writing a news report.",
+      "importance_score": 10,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Cannabis_sativa_plant_%2816%29.jpg/960px-Cannabis_sativa_plant_%2816%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Cannabis_sativa_plant_(16).jpg",
+        "alt": "Cannabis sativa plant (16)",
+        "credit": "I would appreciate being notified if you use my work outside Wikimedia.\nDo not copy this image illegally by ignoring the terms of the license below, as it is not in the public domain. If you would like special permission to use, license, or purchase the image please contact me to negotiate terms.\n\nMore of my work can be found in my personal gallery.",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    }
+  ]
+}
