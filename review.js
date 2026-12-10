@@ -127,9 +127,13 @@ function createPaperImage(item) {
 function updateItem(item, card, status) {
 	const summary = card.querySelector('[name="summary-en"]').value.trim();
 	const previous = decisions[item.url] || {};
+	const nextStatus = status || previous.status || "pending";
 	decisions[item.url] = {
-		status: status || previous.status || "pending",
+		status: nextStatus,
 		summaryEn: summary,
+		selectedAt: nextStatus === "selected"
+			? (status === "selected" || !previous.selectedAt ? new Date().toISOString() : previous.selectedAt)
+			: previous.selectedAt,
 	};
 	if (saveDecisions()) {
 		reviewStatus.textContent = "Changes saved in this browser.";
@@ -164,7 +168,9 @@ function createCard(item) {
 		item.source || "",
 		item.journal || "",
 		formatDate(item.published_at),
-		Number.isFinite(item.citation_count) ? `${item.citation_count} citations` : "",
+		Number.isFinite(item.citation_count) && item.citation_count > 0
+			? `${item.citation_count} citations`
+			: "",
 	].filter(Boolean).join(" · ");
 	card.append(makeElement("p", "review-metadata", metadata), createStoryLink(item));
 	if (item.image) {
@@ -206,7 +212,11 @@ function createCard(item) {
 			return;
 		}
 		const previous = decisions[item.url] || {};
-		decisions[item.url] = { status: previous.status || "pending", summaryEn: summaryText };
+		decisions[item.url] = {
+			status: previous.status || "pending",
+			summaryEn: summaryText,
+			selectedAt: previous.selectedAt,
+		};
 		if (!saveDecisions()) {
 			return;
 		}

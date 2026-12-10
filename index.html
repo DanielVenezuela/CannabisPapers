@@ -3,137 +3,52 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Cannabis research and editorial news review.">
+    <meta name="description" content="Selected cannabis research papers and editorial summaries.">
     <title>Cannabis Papers | Research</title>
     <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
-    <aside class="top-feature" aria-label="Featured content">
+    <aside class="top-feature" aria-label="Advertisement">
         <div class="top-feature-copy">
-            <p class="top-feature-label">FEATURED SPACE</p>
-            <h2>Your message or announcement</h2>
-            <p>Customize this space with a research story, product, or announcement.</p>
+            <p class="top-feature-label">ADVERTISEMENT</p>
+            <h2>Featured space</h2>
+            <p>Use this space for an announcement or sponsored message.</p>
         </div>
-        <a class="top-feature-link" href="#research">Explore research</a>
+        <a class="top-feature-link" href="#contact">Contact</a>
     </aside>
 
     <div class="site-bar">
         <header class="brand">
             <a href="#home">Cannabis Papers</a>
         </header>
-        <nav aria-label="Main sections">
+        <nav aria-label="Main navigation">
             <ul>
                 <li><a href="#home">Home</a></li>
-                <li><a href="#cultivation">Cultivation</a></li>
-                <li><a href="#research">Research</a></li>
-                <li><a href="#culture">Culture</a></li>
                 <li><a href="review.html">Review papers</a></li>
+                <li><a href="#contact">Contact</a></li>
             </ul>
         </nav>
     </div>
 
-    <main id="home" class="page-shell">
+    <main id="home" class="page-shell home-feed">
         <div class="section-heading">
             <p class="eyebrow">LATEST</p>
-            <h1>Research and editorial stories</h1>
-            <p>A space for stories about cannabis science, cultivation, and culture.</p>
+            <h1 id="homepage-latest-title">Research and editorial stories</h1>
+            <p>Selected articles appear here as a continuous list. They remain visible in this browser until you discard them.</p>
         </div>
+        <p id="published-research-status" class="review-status" role="status" aria-live="polite">Loading selected papers…</p>
+        <div id="published-research-list" class="published-research-list"></div>
 
-        <section class="lead-grid" aria-label="Featured stories">
-            <article class="lead-story">
-                <img
-                    src="https://picsum.photos/seed/cannabis-papers-lead/1200/760"
-                    alt="Example placeholder photo for a featured story"
-                    fetchpriority="high">
-                <div class="story-copy">
-                    <p class="category-tag">FEATURE · EXAMPLE</p>
-                    <h2>Your next featured story could appear here</h2>
-                    <p>Replace this sample text with an original, fact-checked news summary.</p>
-                    <a class="read-more" href="#research">Read story</a>
-                </div>
-            </article>
-
-            <aside class="trending" aria-label="More stories">
-                <h2>More stories</h2>
-                <article class="trending-story">
-                    <img
-                        src="https://picsum.photos/seed/cannabis-papers-side-1/480/320"
-                        alt="Example placeholder photo for a story"
-                        loading="lazy">
-                    <div>
-                        <p class="category-tag">CULTIVATION · EXAMPLE</p>
-                        <h3><a href="#cultivation">Ideas for a cultivation section</a></h3>
-                    </div>
-                </article>
-                <article class="trending-story">
-                    <img
-                        src="https://picsum.photos/seed/cannabis-papers-side-2/480/320"
-                        alt="Example placeholder photo for a story"
-                        loading="lazy">
-                    <div>
-                        <p class="category-tag">RESEARCH · EXAMPLE</p>
-                        <h3><a href="#research">Science and health stories</a></h3>
-                    </div>
-                </article>
-            </aside>
-        </section>
-
-        <section id="cultivation" class="news-section">
-            <div class="section-heading compact">
-                <p class="eyebrow">CULTIVATION</p>
-                <h2>Guides and updates</h2>
-            </div>
-            <div class="article-grid">
-                <article class="news-card">
-                    <img
-                        src="https://picsum.photos/seed/cannabis-papers-grow-1/800/520"
-                        alt="Example placeholder photo for a cultivation story"
-                        loading="lazy">
-                    <div class="news-card-copy">
-                        <p class="category-tag">CULTIVATION · EXAMPLE</p>
-                        <h3>A cultivation story to complete</h3>
-                        <p>Add a short description to introduce the article.</p>
-                    </div>
-                </article>
-                <article class="news-card">
-                    <img
-                        src="https://picsum.photos/seed/cannabis-papers-grow-2/800/520"
-                        alt="Example placeholder photo for a story"
-                        loading="lazy">
-                    <div class="news-card-copy">
-                        <p class="category-tag">TRENDS · EXAMPLE</p>
-                        <h3>Another story for your homepage</h3>
-                        <p>Use these cards as a template for additional stories.</p>
-                    </div>
-                </article>
-                <article id="research" class="news-card">
-                    <img
-                        src="https://picsum.photos/seed/cannabis-papers-science/800/520"
-                        alt="Example placeholder photo for a research story"
-                        loading="lazy">
-                    <div class="news-card-copy">
-                        <p class="category-tag">RESEARCH · EXAMPLE</p>
-                        <h3>Research and science</h3>
-                        <p>Add verified information and an original summary here.</p>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <section id="culture" class="culture-banner">
-            <div>
-                <p class="eyebrow">CULTURE · EXAMPLE</p>
-                <h2>There is room for interviews, stories, and opinion too</h2>
-            </div>
-            <img
-                src="https://picsum.photos/seed/cannabis-papers-culture/800/520"
-                alt="Example placeholder photo for the culture section"
-                loading="lazy">
+        <section id="contact" class="contact-panel">
+            <p class="eyebrow">CONTACT</p>
+            <h2>Contact Cannabis Papers</h2>
+            <p>Add your preferred contact email or social link here.</p>
         </section>
     </main>
 
     <footer>
-        <p><strong>Cannabis Papers</strong> · Sample news layout with placeholder content.</p>
+        <p><strong>Cannabis Papers</strong> · Selected articles and working summaries · <a href="#contact">Contact</a></p>
     </footer>
 </body>
 </html>
