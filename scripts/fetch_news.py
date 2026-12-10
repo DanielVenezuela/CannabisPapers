@@ -2,36 +2,35 @@ import argparse
 from datetime import date, datetime, timedelta, timezone
 import html
 import json
-import os
 from pathlib import Path
 import re
 import sys
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlencode, urlsplit
+from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree
 from zoneinfo import ZoneInfo
 
 
 OUTPUT_PATH = Path(__file__).resolve().parents[1] / "data" / "news.json"
-MAX_NEWS_ITEMS = 20
-MAX_RESULTS_PER_SOURCE = 50
+MAX_NEWS_ITEMS = 10
+PUBMED_RETMAX = 200
 SEARCH_WINDOW_DAYS = 90
 USER_AGENT = "CannabisPapersResearchNews/1.0 (academic literature discovery)"
-API_SOURCES = (
-    "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/",
-    "https://www.ebi.ac.uk/europepmc/webservices/rest/",
-    "https://api.openalex.org/works",
-    "https://api.semanticscholar.org/graph/v1/paper/search",
-    "https://api.core.ac.uk/v3/search/works/",
-    "https://export.arxiv.org/api/query",
-    "https://commons.wikimedia.org/w/api.php",
+PUBMED_API = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
+PUBMED_SEARCH_URL = PUBMED_API + "esearch.fcgi"
+PUBMED_FETCH_URL = PUBMED_API + "efetch.fcgi"
+COMMONS_API = "https://commons.wikimedia.org/w/api.php"
+CANNABIS_TITLE_PATTERN = re.compile(
+    r"\b(?:cannabis|marijuana|marihuana|hemp|cannabinoids?|cannabidiol|"
+    r"cbd|thc|tetrahydrocannabinol)\b",
+    re.IGNORECASE,
 )
 
 
 def request_url(url, headers=None, timeout=30):
     request_headers = {
-        "Accept": "application/json, application/atom+xml, application/xml, text/xml",
+        "Accept": "application/json, application/xml, text/xml",
         "User-Agent": USER_AGENT,
     }
     request_headers.update(headers or {})
@@ -91,6 +90,10 @@ def format_date(value):
     return value.strftime("%Y-%m-%d")
 
 
+def is_cannabis_paper(title):
+    return bool(CANNABIS_TITLE_PATTERN.search(str(title or "")))
+
+
 def make_draft_summary(title, journal, published_at):
     published_date = utc_iso(published_at)
     date_text = published_date[:10] if published_date else "recently"
@@ -101,40 +104,22 @@ def make_draft_summary(title, journal, published_at):
     ).format(title, publication, date_text)
 
 
-def normalize_article(
-    title,
-    url,
-    source,
-    published_at,
-    doi=None,
-    identifiers=None,
-    journal="",
-    authors="",
-    citation_count=0,
-):
+def normalize_article(title, pmid, doi, journal, authors, published_at):
     title = re.sub(r"\s+", " ", str(title or "")).strip()
     published_at = utc_iso(published_at)
-    parts = urlsplit(str(url or "").strip())
-    if not title or not published_at or parts.scheme != "https" or not parts.netloc:
+    pmid = str(pmid or "").strip()
+    if not title or not pmid or not published_at or not is_cannabis_paper(title):
         return None
-    try:
-        count = max(0, int(citation_count or 0))
-    except (TypeError, ValueError):
-        count = 0
-
-    identifiers = identifiers or {}
     article = {
         "title": title,
-        "url": url,
-        "source": source,
-        "sources": [source],
+        "url": "https://pubmed.ncbi.nlm.nih.gov/{}/".format(pmid),
+        "source": "PubMed",
         "published_at": published_at,
         "article_language": "English",
         "journal": str(journal or "").strip(),
         "authors": str(authors or "").strip(),
         "doi": str(doi or "").strip().lower().removeprefix("https://doi.org/"),
-        "identifiers": identifiers,
-        "citation_count": count,
+        "identifiers": {"pmid": pmid},
     }
     article["draft_summary"] = make_draft_summary(
         title, article["journal"], published_at
@@ -142,92 +127,109 @@ def normalize_article(
     return article
 
 
-NON_ENGLISH_TITLE_MARKERS = {
-    "das", "de", "del", "des", "dos", "du", "el", "en", "et", "la", "las",
-    "les", "los", "mais", "para", "por", "que", "una", "uno", "und", "une",
-    "unos", "unas", "con", "sobre", "estudio", "efectos", "em", "uma",
-}
-CANNABIS_TITLE_PATTERN = re.compile(
-    r"\b(?:cannabis|marijuana|marihuana|hemp|cannabinoids?|cannabidiol|"
-    r"cbd|thc|tetrahydrocannabinol)\b",
-    re.IGNORECASE,
-)
+def article_keys(article):
+    identifiers = article.get("identifiers") or {}
+    keys = set()
+    pmid = identifiers.get("pmid")
+    doi = article.get("doi")
+    if pmid:
+        keys.add("pmid:{}".format(str(pmid).casefold()))
+    if doi:
+        normalized_doi = str(doi).strip().lower().removeprefix("https://doi.org/")
+        if normalized_doi:
+            keys.add("doi:{}".format(normalized_doi))
+    return keys
 
 
-def is_english_record(record):
-    language = record.get("language")
-    if isinstance(language, dict):
-        language = language.get("code") or language.get("name")
-    if language:
-        return str(language).casefold() in {"en", "eng", "english"}
-    title_words = set(re.findall(r"[a-z]+", str(record.get("title") or "").casefold()))
-    return len(title_words & NON_ENGLISH_TITLE_MARKERS) < 2
+def load_news_document(output_path=OUTPUT_PATH):
+    if not output_path.exists():
+        return {}
+    try:
+        document = json.loads(output_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as error:
+        raise RuntimeError(
+            "Could not read the previous research index {}: {}".format(output_path, error)
+        ) from error
+    if not isinstance(document, dict):
+        raise ValueError("The previous research index must be a JSON object")
+    return document
 
 
-def is_cannabis_paper(title):
-    return bool(CANNABIS_TITLE_PATTERN.search(str(title or "")))
-
-
-def article_key(article):
-    if article["doi"]:
-        return "doi:" + article["doi"]
-    for identifier in ("pmid", "arxiv", "openalex", "semantic_scholar", "core"):
-        value = article["identifiers"].get(identifier)
-        if value:
-            return "{}:{}".format(identifier, str(value).casefold())
-    return article["url"].rstrip("/").casefold()
-
-
-def merge_articles(articles):
-    merged = {}
-    for article in articles:
-        key = article_key(article)
-        existing = merged.get(key)
-        if existing is None:
-            merged[key] = article
-            continue
-        existing["sources"] = sorted(set(existing["sources"] + article["sources"]))
-        existing["citation_count"] = max(
-            existing["citation_count"], article["citation_count"]
-        )
-        for name, value in article["identifiers"].items():
-            if value and not existing["identifiers"].get(name):
-                existing["identifiers"][name] = value
-        if not existing["journal"] and article["journal"]:
-            existing["journal"] = article["journal"]
-        if not existing["authors"] and article["authors"]:
-            existing["authors"] = article["authors"]
-        if not existing["doi"] and article["doi"]:
-            existing["doi"] = article["doi"]
-        existing["source"] = "; ".join(existing["sources"])
-        existing["draft_summary"] = make_draft_summary(
-            existing["title"], existing["journal"], existing["published_at"]
-        )
-    for article in merged.values():
-        article["importance_score"] = (
-            article["citation_count"] + 10 * len(article["sources"])
-        )
-    return list(merged.values())
+def load_seen_ids(output_path=OUTPUT_PATH):
+    document = load_news_document(output_path)
+    saved_ids = document.get("seen_ids", [])
+    previous_items = document.get("items", [])
+    if not isinstance(saved_ids, list) or not isinstance(previous_items, list):
+        raise ValueError("The previous research index has invalid items or seen_ids")
+    seen = {
+        str(value).strip().casefold()
+        for value in saved_ids
+        if str(value).strip()
+    }
+    for article in previous_items:
+        if isinstance(article, dict):
+            seen.update(article_keys(article))
+    return seen
 
 
 def _query_url(base, params):
     return "{}?{}".format(base, urlencode(params))
 
 
+def pubmed_publication_date(article_data):
+    article_date = article_data.find("./ArticleDate")
+    date_node = article_date if article_date is not None else article_data.find(
+        "./Journal/JournalIssue/PubDate"
+    )
+    if date_node is None:
+        return None
+
+    year = date_node.findtext("./Year")
+    month = date_node.findtext("./Month")
+    day = date_node.findtext("./Day")
+    if not year:
+        year = date_node.findtext("./MedlineDate")
+    if not year:
+        return None
+    year_match = re.search(r"\b\d{4}\b", year)
+    if not year_match:
+        return None
+    year = year_match.group(0)
+
+    month_number = None
+    if month:
+        if month.isdigit():
+            month_number = int(month)
+        else:
+            try:
+                month_number = datetime.strptime(month[:3], "%b").month
+            except ValueError:
+                pass
+    if month_number and 1 <= month_number <= 12:
+        month_text = "{:02d}".format(month_number)
+        day_text = "{:02d}".format(int(day)) if day and day.isdigit() else "01"
+        return "{}-{}-{}".format(year, month_text, day_text)
+    return year
+
+
 def fetch_pubmed(now):
+    if now.tzinfo is None:
+        raise ValueError("now must be timezone-aware")
     cutoff = now - timedelta(days=SEARCH_WINDOW_DAYS)
+    term = (
+        "(cannabis[Title] OR marijuana[Title] OR marihuana[Title] OR hemp[Title] "
+        "OR cannabinoid[Title] OR cannabidiol[Title] OR THC[Title] "
+        "OR tetrahydrocannabinol[Title]) AND English[Language] "
+        'AND ("{}"[Date - Publication] : "{}"[Date - Publication])'
+    ).format(format_date(cutoff), format_date(now))
     search_url = _query_url(
-        "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+        PUBMED_SEARCH_URL,
         {
             "db": "pubmed",
-            "term": (
-                '(cannabis[Title/Abstract] OR marijuana[Title/Abstract] OR '
-                'hemp[Title/Abstract]) AND English[Language] AND '
-                '("{}"[Date - Publication] : "{}"[Date - Publication])'
-            ).format(format_date(cutoff), format_date(now)),
+            "term": term,
             "retmode": "json",
-            "retmax": MAX_RESULTS_PER_SOURCE,
-            "sort": "date",
+            "retmax": PUBMED_RETMAX,
+            "sort": "pub_date",
         },
     )
     result = request_json(search_url).get("esearchresult", {})
@@ -236,7 +238,7 @@ def fetch_pubmed(now):
         return []
 
     xml_url = _query_url(
-        "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi",
+        PUBMED_FETCH_URL,
         {"db": "pubmed", "id": ",".join(ids), "retmode": "xml"},
     )
     try:
@@ -245,38 +247,15 @@ def fetch_pubmed(now):
         raise RuntimeError("PubMed returned invalid XML: {}".format(error)) from error
 
     articles = []
+    seen_in_response = set()
     for record in root.findall(".//PubmedArticle"):
         citation = record.find("./MedlineCitation")
         article_data = citation.find("./Article") if citation is not None else None
-        if article_data is None:
+        if article_data is None or citation is None:
             continue
-        pmid = citation.findtext("./PMID") if citation is not None else None
+        pmid = citation.findtext("./PMID")
         title_element = article_data.find("./ArticleTitle")
         title = "".join(title_element.itertext()) if title_element is not None else ""
-        pub_date = article_data.find("./Journal/JournalIssue/PubDate")
-        date_text = ""
-        if pub_date is not None:
-            date_text = pub_date.findtext("./Year") or pub_date.findtext("./MedlineDate") or ""
-            month = pub_date.findtext("./Month")
-            day = pub_date.findtext("./Day")
-            month_number = None
-            if month:
-                if month.isdigit():
-                    month_number = int(month)
-                else:
-                    try:
-                        month_number = datetime.strptime(month[:3], "%b").month
-                    except ValueError:
-                        pass
-            if date_text[:4].isdigit() and month_number:
-                date_text = "{}-{:02d}".format(date_text[:4], month_number)
-                if day and day.isdigit():
-                    date_text += "-{:02d}".format(int(day))
-        article_dates = article_data.find("./ArticleDate/Year")
-        if article_dates is not None:
-            month = article_data.findtext("./ArticleDate/Month") or "01"
-            day = article_data.findtext("./ArticleDate/Day") or "01"
-            date_text = "{}-{}-{}".format(article_dates.text, month, day)
         doi = ""
         for article_id in record.findall(".//PubmedData/ArticleIdList/ArticleId"):
             if article_id.get("IdType") == "doi":
@@ -295,241 +274,21 @@ def fetch_pubmed(now):
             )
             for author in article_data.findall("./AuthorList/Author")
         )
-        normalized = normalize_article(
+        article = normalize_article(
             title,
-            "https://pubmed.ncbi.nlm.nih.gov/{}/".format(pmid),
-            "PubMed",
-            date_text,
-            doi=doi,
-            identifiers={"pmid": pmid},
-            journal=journal,
-            authors=authors,
+            pmid,
+            doi,
+            journal,
+            authors,
+            pubmed_publication_date(article_data),
         )
-        if normalized and is_recent(normalized["published_at"], cutoff, now):
-            articles.append(normalized)
-    return articles
-
-
-def fetch_europe_pmc(now):
-    cutoff = now - timedelta(days=SEARCH_WINDOW_DAYS)
-    query = (
-        "(TITLE_ABS:cannabis OR TITLE_ABS:marijuana OR TITLE_ABS:hemp) "
-        "AND LANG:eng AND FIRST_PDATE:[{} TO {}]"
-    ).format(format_date(cutoff), format_date(now))
-    url = _query_url(
-        "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
-        {
-            "query": query,
-            "format": "json",
-            "resultType": "core",
-            "pageSize": MAX_RESULTS_PER_SOURCE,
-            "sort_date": "y",
-        },
-    )
-    data = request_json(url)
-    articles = []
-    for record in data.get("resultList", {}).get("result", []):
-        doi = record.get("doi") or ""
-        pmid = record.get("pmid") or ""
-        journal_info = record.get("journalInfo") or {}
-        url = (
-            "https://doi.org/{}".format(doi)
-            if doi
-            else "https://europepmc.org/article/MED/{}".format(pmid or record.get("id", ""))
-        )
-        normalized = normalize_article(
-            record.get("title"),
-            url,
-            "Europe PMC",
-            record.get("firstPublicationDate") or journal_info.get("printPublicationDate"),
-            doi=doi,
-            identifiers={"pmid": pmid} if pmid else {},
-            journal=record.get("journalTitle"),
-            authors=record.get("authorString"),
-            citation_count=record.get("citedByCount", 0),
-        )
-        if normalized and is_recent(normalized["published_at"], cutoff, now):
-            articles.append(normalized)
-    return articles
-
-
-def fetch_openalex(now):
-    cutoff = now - timedelta(days=SEARCH_WINDOW_DAYS)
-    url = _query_url(
-        "https://api.openalex.org/works",
-        {
-            "search": "cannabis",
-            "filter": "from_publication_date:{},to_publication_date:{},language:en".format(
-                format_date(cutoff), format_date(now)
-            ),
-            "sort": "publication_date:desc",
-            "per-page": MAX_RESULTS_PER_SOURCE,
-            "select": "id,doi,title,publication_date,cited_by_count,language,ids,primary_location",
-        },
-    )
-    data = request_json(url)
-    articles = []
-    for record in data.get("results", []):
-        ids = record.get("ids") or {}
-        doi = record.get("doi") or ids.get("doi") or ""
-        work_id = record.get("id") or ""
-        location = record.get("primary_location") or {}
-        landing_url = location.get("landing_page_url") or ""
-        article_url = (
-            "https://doi.org/{}".format(doi.replace("https://doi.org/", ""))
-            if doi
-            else landing_url or work_id
-        )
-        normalized = normalize_article(
-            record.get("title"),
-            article_url,
-            "OpenAlex",
-            record.get("publication_date"),
-            doi=doi,
-            identifiers={"openalex": work_id} if work_id else {},
-            citation_count=record.get("cited_by_count", 0),
-        )
-        if normalized and is_recent(normalized["published_at"], cutoff, now):
-            articles.append(normalized)
-    return articles
-
-
-def fetch_semantic_scholar(now):
-    cutoff = now - timedelta(days=SEARCH_WINDOW_DAYS)
-    headers = {}
-    api_key = os.environ.get("SEMANTIC_SCHOLAR_API_KEY", "").strip()
-    if api_key:
-        headers["x-api-key"] = api_key
-    url = _query_url(
-        "https://api.semanticscholar.org/graph/v1/paper/search",
-        {
-            "query": "cannabis",
-            "limit": MAX_RESULTS_PER_SOURCE,
-            "fields": "title,year,publicationDate,citationCount,externalIds,url",
-        },
-    )
-    data = request_json(url, headers=headers)
-    articles = []
-    for record in data.get("data", []):
-        if not is_english_record(record):
+        if not article or not is_recent(article["published_at"], cutoff, now):
             continue
-        external_ids = record.get("externalIds") or {}
-        paper_id = record.get("paperId") or ""
-        doi = external_ids.get("DOI") or ""
-        published = record.get("publicationDate")
-        if not published and record.get("year"):
-            published = "{}-01-01".format(record["year"])
-        normalized = normalize_article(
-            record.get("title"),
-            record.get("url") or "https://www.semanticscholar.org/paper/{}".format(paper_id),
-            "Semantic Scholar",
-            published,
-            doi=doi,
-            identifiers={
-                key.casefold(): value
-                for key, value in {
-                    "semantic_scholar": paper_id,
-                    "pmid": external_ids.get("PubMed"),
-                    "arxiv": external_ids.get("ArXiv"),
-                }.items()
-                if value
-            },
-            citation_count=record.get("citationCount", 0),
-        )
-        if normalized and is_recent(normalized["published_at"], cutoff, now):
-            articles.append(normalized)
-    return articles
-
-
-def fetch_core(now):
-    cutoff = now - timedelta(days=SEARCH_WINDOW_DAYS)
-    headers = {}
-    api_key = os.environ.get("CORE_API_KEY", "").strip()
-    if api_key:
-        headers["Authorization"] = "Bearer {}".format(api_key)
-    url = _query_url(
-        "https://api.core.ac.uk/v3/search/works/",
-        {
-            "q": "cannabis",
-            "limit": MAX_RESULTS_PER_SOURCE,
-            "sort": "publishedDate:desc",
-        },
-    )
-    data = request_json(url, headers=headers)
-    articles = []
-    for record in data.get("results", []):
-        if not is_english_record(record):
+        keys = article_keys(article)
+        if keys & seen_in_response:
             continue
-        doi = record.get("doi") or ""
-        core_id = record.get("id")
-        published = record.get("publishedDate") or record.get("yearPublished")
-        url = (
-            "https://doi.org/{}".format(doi)
-            if doi
-            else "https://core.ac.uk/works/{}".format(core_id)
-            if core_id
-            else record.get("downloadUrl", "")
-        )
-        normalized = normalize_article(
-            record.get("title"),
-            url,
-            "CORE",
-            published,
-            doi=doi,
-            identifiers={"core": core_id} if core_id else {},
-            journal=record.get("publisher")
-            or ((record.get("journals") or [{}])[0].get("title", "")),
-            authors=", ".join(
-                author.get("name", "")
-                for author in record.get("authors", [])
-                if author.get("name")
-            ),
-            citation_count=record.get("citationCount", 0),
-        )
-        if normalized and is_recent(normalized["published_at"], cutoff, now):
-            articles.append(normalized)
-    return articles
-
-
-def fetch_arxiv(now):
-    cutoff = now - timedelta(days=SEARCH_WINDOW_DAYS)
-    url = _query_url(
-        "https://export.arxiv.org/api/query",
-        {
-            "search_query": "all:cannabis OR all:marijuana OR all:hemp",
-            "start": 0,
-            "max_results": MAX_RESULTS_PER_SOURCE,
-            "sortBy": "submittedDate",
-            "sortOrder": "descending",
-        },
-    )
-    try:
-        root = ElementTree.fromstring(request_url(url))
-    except ElementTree.ParseError as error:
-        raise RuntimeError("arXiv returned invalid XML: {}".format(error)) from error
-    namespace = {"atom": "http://www.w3.org/2005/Atom"}
-    articles = []
-    for entry in root.findall("atom:entry", namespace):
-        title = " ".join((entry.findtext("atom:title", default="", namespaces=namespace)).split())
-        if not is_english_record({"title": title}):
-            continue
-        paper_url = entry.findtext("atom:id", default="", namespaces=namespace)
-        published = entry.findtext("atom:published", default="", namespaces=namespace)
-        arxiv_id = paper_url.rsplit("/", 1)[-1]
-        authors = ", ".join(
-            author.findtext("atom:name", default="", namespaces=namespace)
-            for author in entry.findall("atom:author", namespace)
-        )
-        normalized = normalize_article(
-            title,
-            paper_url,
-            "arXiv",
-            published,
-            identifiers={"arxiv": arxiv_id},
-            authors=authors,
-        )
-        if normalized and is_recent(normalized["published_at"], cutoff, now):
-            articles.append(normalized)
+        seen_in_response.update(keys)
+        articles.append(article)
     return articles
 
 
@@ -541,7 +300,7 @@ def fetch_commons_images(limit):
     if limit <= 0:
         return []
     url = _query_url(
-        "https://commons.wikimedia.org/w/api.php",
+        COMMONS_API,
         {
             "action": "query",
             "generator": "search",
@@ -593,64 +352,40 @@ def fetch_commons_images(limit):
     return images
 
 
-PROVIDERS = (
-    ("PubMed / NCBI E-utilities", fetch_pubmed),
-    ("Europe PMC", fetch_europe_pmc),
-    ("OpenAlex", fetch_openalex),
-    ("Semantic Scholar", fetch_semantic_scholar),
-    ("CORE", fetch_core),
-    ("arXiv", fetch_arxiv),
-)
-
-
-def collect_news(now=None):
+def collect_news(now=None, seen_ids=None):
     now = now or datetime.now(timezone.utc)
     if now.tzinfo is None:
         raise ValueError("now must be timezone-aware")
     cutoff = now - timedelta(days=SEARCH_WINDOW_DAYS)
-    articles = []
-    provider_errors = []
-    successful_providers = 0
+    known_ids = load_seen_ids() if seen_ids is None else set(seen_ids)
 
-    for provider_name, fetch_provider in PROVIDERS:
-        try:
-            articles.extend(fetch_provider(now))
-        except (RuntimeError, ValueError, KeyError, TypeError, IndexError) as error:
-            provider_errors.append("{}: {}".format(provider_name, error))
+    articles = fetch_pubmed(now)
+    new_articles = []
+    batch_ids = set()
+    for article in articles:
+        if not is_recent(article["published_at"], cutoff, now):
             continue
-        successful_providers += 1
+        keys = article_keys(article)
+        if not keys or keys & known_ids or keys & batch_ids:
+            continue
+        batch_ids.update(keys)
+        new_articles.append(article)
 
-    if successful_providers == 0:
-        raise RuntimeError(
-            "Could not retrieve research from any provider. {}".format(
-                "; ".join(provider_errors)
-            )
-        )
-    for error in provider_errors:
-        print("Warning: {}".format(error), file=sys.stderr)
-
-    ranked = merge_articles(
-        article
-        for article in articles
-        if is_recent(article["published_at"], cutoff, now)
-        and is_cannabis_paper(article["title"])
-    )
-    ranked.sort(
-        key=lambda article: (
-            article["importance_score"],
-            article["published_at"],
-        ),
+    new_articles.sort(
+        key=lambda article: (article["published_at"], article["title"].casefold()),
         reverse=True,
     )
-    selected = ranked[:MAX_NEWS_ITEMS]
-
+    selected = new_articles[:MAX_NEWS_ITEMS]
     for article in selected:
         article["image"] = None
     try:
         for article, image in zip(selected, fetch_commons_images(len(selected))):
             article["image"] = image
     except (RuntimeError, ValueError, KeyError, TypeError, IndexError) as error:
-        print("Warning: Wikimedia Commons images could not be retrieved: {}".format(error), file=sys.stderr)
+        print(
+            "Warning: Wikimedia Commons images could not be retrieved: {}".format(error),
+            file=sys.stderr,
+        )
     return selected
 
 
@@ -659,14 +394,55 @@ def scheduled_run_is_due(now):
     return madrid_time.hour == 8
 
 
-def write_news(items, output_path=OUTPUT_PATH, updated_at=None):
+def merge_news_items(existing_items, new_items):
+    merged = []
+    seen_keys = set()
+    for article in list(existing_items) + list(new_items):
+        if not isinstance(article, dict):
+            continue
+        keys = article_keys(article)
+        if not keys and article.get("url"):
+            keys = {"url:{}".format(str(article["url"]).strip().casefold())}
+        if keys and keys & seen_keys:
+            continue
+        merged.append(article)
+        seen_keys.update(keys)
+    merged.sort(
+        key=lambda article: (
+            str(article.get("published_at") or ""),
+            str(article.get("title") or "").casefold(),
+        ),
+        reverse=True,
+    )
+    return merged
+
+
+def write_news(items, output_path=OUTPUT_PATH, updated_at=None, seen_ids=None):
+    previous_document = load_news_document(output_path)
+    previous_items = previous_document.get("items", [])
+    previous_ids = previous_document.get("seen_ids", [])
+    if not isinstance(previous_items, list) or not isinstance(previous_ids, list):
+        raise ValueError("The previous research index has invalid items or seen_ids")
+
+    all_seen_ids = {
+        str(value).strip().casefold()
+        for value in previous_ids
+        if str(value).strip()
+    }
+    if seen_ids is not None:
+        all_seen_ids.update(seen_ids)
+    all_items = merge_news_items(previous_items, items)
+    for article in all_items:
+        all_seen_ids.update(article_keys(article))
     document = {
-        "provider": "Academic research APIs",
-        "provider_sources": list(API_SOURCES),
+        "provider": "PubMed / NCBI E-utilities",
+        "provider_sources": [PUBMED_API],
         "image_provider": "Wikimedia Commons",
         "updated_at": updated_at or datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
         "search_window_days": SEARCH_WINDOW_DAYS,
-        "items": items,
+        "max_new_items_per_run": MAX_NEWS_ITEMS,
+        "seen_ids": sorted(all_seen_ids),
+        "items": all_items,
     }
     output_path.parent.mkdir(parents=True, exist_ok=True)
     temporary_path = output_path.with_suffix(output_path.suffix + ".tmp")
@@ -679,7 +455,7 @@ def write_news(items, output_path=OUTPUT_PATH, updated_at=None):
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Discover recent English-language cannabis research papers."
+        description="Discover up to ten new English-language cannabis papers from PubMed."
     )
     parser.add_argument(
         "--scheduled",
@@ -693,9 +469,14 @@ def main():
         print("Skipping this UTC schedule; it is not 08:00 in Europe/Madrid.")
         return
 
-    items = collect_news(now=now)
-    write_news(items, updated_at=now.isoformat().replace("+00:00", "Z"))
-    print("Saved {} research papers to {}.".format(len(items), OUTPUT_PATH))
+    seen_ids = load_seen_ids()
+    items = collect_news(now=now, seen_ids=seen_ids)
+    write_news(
+        items,
+        updated_at=now.isoformat().replace("+00:00", "Z"),
+        seen_ids=seen_ids,
+    )
+    print("Saved {} new research papers to {}.".format(len(items), OUTPUT_PATH))
 
 
 if __name__ == "__main__":
