@@ -20,9 +20,6 @@ jobs:
   publish:
     if: github.event_name != 'push' || github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
-    env:
-      CORE_API_KEY: ${{ secrets.CORE_API_KEY }}
-      SEMANTIC_SCHOLAR_API_KEY: ${{ secrets.SEMANTIC_SCHOLAR_API_KEY }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -60,7 +57,7 @@ jobs:
       - name: Prepare website files
         run: |
           mkdir -p _site/data
-          cp index.html review.html review.js styles.css _site/
+          cp index.html review.html article.html review.js article.js script.js styles.css _site/
           cp data/news.json _site/data/
 
       - name: Upload website
