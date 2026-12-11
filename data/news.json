@@ -4,22 +4,31 @@
     "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
   ],
   "image_provider": "Wikimedia Commons",
-  "updated_at": "2026-12-09T12:18:49.081520Z",
+  "updated_at": "2026-12-11T10:56:39.347404Z",
   "search_window_days": 90,
   "max_new_items_per_run": 10,
   "seen_ids": [
+    "doi:10.1001/jama.2026.25533",
     "doi:10.1002/smtd.71282",
+    "doi:10.1007/s00210-026-06176-x",
     "doi:10.1007/s00213-026-07229-y",
+    "doi:10.1007/s00406-026-02445-1",
+    "doi:10.1007/s11606-026-11040-y",
     "doi:10.1007/s12264-026-01751-x",
     "doi:10.1007/s13181-026-01167-z",
     "doi:10.1007/s41204-026-00636-8",
     "doi:10.1016/j.biopha.2026.120087",
+    "doi:10.1016/j.biopha.2026.120111",
     "doi:10.1016/j.chiabu.2026.108445",
     "doi:10.1016/j.forsciint.2026.113216",
+    "doi:10.1016/j.nbd.2026.107714",
+    "doi:10.1016/j.pbb.2026.174310",
+    "doi:10.1016/j.phrs.2026.109819",
     "doi:10.1080/01904167.2026.2771438",
     "doi:10.1080/10615806.2026.2774200",
     "doi:10.1080/10810730.2026.2772894",
     "doi:10.1093/ntr/ntag275",
+    "doi:10.1097/j.pain.0000000000004144",
     "doi:10.1111/jcpp.70276",
     "doi:10.1176/appi.ajp.20260412",
     "doi:10.1186/s12889-026-30719-9",
@@ -27,6 +36,7 @@
     "doi:10.13140/rg.2.2.12716.50563",
     "doi:10.1371/journal.pone.0364413",
     "doi:10.1515/sjpain-2026-0044",
+    "doi:10.1515/sjpain-2026-0047",
     "doi:10.17632/rfd2hpp78k",
     "doi:10.2174/0118715273473416260812104141",
     "doi:10.3390/ijms272311085",
@@ -38,6 +48,8 @@
     "pmid:43144632",
     "pmid:43145816",
     "pmid:43147706",
+    "pmid:43148321",
+    "pmid:43148833",
     "pmid:43149417",
     "pmid:43149549",
     "pmid:43149779",
@@ -47,9 +59,149 @@
     "pmid:43155382",
     "pmid:43155466",
     "pmid:43155932",
-    "pmid:43156099"
+    "pmid:43156099",
+    "pmid:43158917",
+    "pmid:43159570",
+    "pmid:43160279",
+    "pmid:43160503",
+    "pmid:43161426",
+    "pmid:43161558",
+    "pmid:43164537",
+    "pmid:43165161"
   ],
   "items": [
+    {
+      "title": "Cannabinoid-based medicines for sleep outcomes in pain trials: a systematic review and meta-analysis of randomized controlled trials.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43164537/",
+      "source": "PubMed",
+      "published_at": "2026-12-11T00:00:00Z",
+      "article_language": "English",
+      "journal": "Scandinavian journal of pain",
+      "authors": "Joshua Aviram; Yulia Gendler",
+      "doi": "10.1515/sjpain-2026-0047",
+      "identifiers": {
+        "pmid": "43164537"
+      },
+      "draft_summary": "A research paper titled “Cannabinoid-based medicines for sleep outcomes in pain trials: a systematic review and meta-analysis of randomized controlled trials.” was published in Scandinavian journal of pain on 2026-12-11. Read the linked paper to verify its findings and limitations before writing a news report.",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/%22Cannabis_sativa%22_Plant.jpg/960px-%22Cannabis_sativa%22_Plant.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page_url": "https://commons.wikimedia.org/wiki/File:%22Cannabis_sativa%22_Plant.jpg",
+        "alt": "\"Cannabis sativa\" Plant",
+        "credit": "Humoyun Mehridinov",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    {
+      "title": "Publisher Correction: Impact of cannabidiol on inflammatory and oxidative stress‑related mechanisms in experimental breast cancer: a comprehensive review.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43161426/",
+      "source": "PubMed",
+      "published_at": "2026-12-10T00:00:00Z",
+      "article_language": "English",
+      "journal": "Naunyn-Schmiedeberg's archives of pharmacology",
+      "authors": "Abdul Shadab; Reshu Tiwari; Usama Ahmad",
+      "doi": "10.1007/s00210-026-06176-x",
+      "identifiers": {
+        "pmid": "43161426"
+      },
+      "draft_summary": "A research paper titled “Publisher Correction: Impact of cannabidiol on inflammatory and oxidative stress‑related mechanisms in experimental breast cancer: a comprehensive review.” was published in Naunyn-Schmiedeberg's archives of pharmacology on 2026-12-10. Read the linked paper to verify its findings and limitations before writing a news report.",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/293_Cannabis_sativa_L.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "page_url": "https://commons.wikimedia.org/wiki/File:293_Cannabis_sativa_L.jpg",
+        "alt": "293 Cannabis sativa L",
+        "credit": "Amédée Masclef",
+        "license": "Public domain",
+        "license_url": ""
+      }
+    },
+    {
+      "title": "A Tobacco Regulatory Science Framework for Cannabis Research.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43165161/",
+      "source": "PubMed",
+      "published_at": "2026-12-10T00:00:00Z",
+      "article_language": "English",
+      "journal": "JAMA",
+      "authors": "Alayna P Tackett; Ahmad El-Hellani; Patricia J Zettler; Micah Berman",
+      "doi": "10.1001/jama.2026.25533",
+      "identifiers": {
+        "pmid": "43165161"
+      },
+      "draft_summary": "A research paper titled “A Tobacco Regulatory Science Framework for Cannabis Research.” was published in JAMA on 2026-12-10. Read the linked paper to verify its findings and limitations before writing a news report.",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Cannabis_indica_plant_IMGP3337.jpg/960px-Cannabis_indica_plant_IMGP3337.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Cannabis_indica_plant_IMGP3337.jpg",
+        "alt": "Cannabis indica plant IMGP3337",
+        "credit": "Nikodem Nijaki",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    {
+      "title": "Sexual dimorphism in the modulation of fibromyalgia-like symptoms: role of the cannabinoid-type 2 receptor.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43160279/",
+      "source": "PubMed",
+      "published_at": "2026-12-09T00:00:00Z",
+      "article_language": "English",
+      "journal": "Neurobiology of disease",
+      "authors": "Andrea Rodríguez-López; Beltrán Álvarez-Pérez; Rafael Maldonado",
+      "doi": "10.1016/j.nbd.2026.107714",
+      "identifiers": {
+        "pmid": "43160279"
+      },
+      "draft_summary": "A research paper titled “Sexual dimorphism in the modulation of fibromyalgia-like symptoms: role of the cannabinoid-type 2 receptor.” was published in Neurobiology of disease on 2026-12-09. Read the linked paper to verify its findings and limitations before writing a news report.",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Cannabis_sativa_-_An_Illustrated_Textual_Study_on_Plants.gif/960px-Cannabis_sativa_-_An_Illustrated_Textual_Study_on_Plants.gif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Cannabis_sativa_-_An_Illustrated_Textual_Study_on_Plants.gif",
+        "alt": "Cannabis sativa - An Illustrated Textual Study on Plants",
+        "credit": "Wu Qijun (1789 - 1847)",
+        "license": "Public domain",
+        "license_url": ""
+      }
+    },
+    {
+      "title": "Risk-Stratified Cannabis Screening and Acute Healthcare Utilization in Primary Care.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43161558/",
+      "source": "PubMed",
+      "published_at": "2026-12-09T00:00:00Z",
+      "article_language": "English",
+      "journal": "Journal of general internal medicine",
+      "authors": "Darren Lov; Marjan Javanbakht; Whitney Akabike; Lillian Gelberg",
+      "doi": "10.1007/s11606-026-11040-y",
+      "identifiers": {
+        "pmid": "43161558"
+      },
+      "draft_summary": "A research paper titled “Risk-Stratified Cannabis Screening and Acute Healthcare Utilization in Primary Care.” was published in Journal of general internal medicine on 2026-12-09. Read the linked paper to verify its findings and limitations before writing a news report.",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Cannabis_sativa_001.JPG/960px-Cannabis_sativa_001.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Cannabis_sativa_001.JPG",
+        "alt": "Cannabis sativa 001",
+        "credit": "H. Zell",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    {
+      "title": "Is the \"entourage effect\" supported by evidence? A systematic review of pharmacological interactions in cannabis studies.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43158917/",
+      "source": "PubMed",
+      "published_at": "2026-12-09T00:00:00Z",
+      "article_language": "English",
+      "journal": "European archives of psychiatry and clinical neuroscience",
+      "authors": "Nayne Isabelli Zugolaro Donzelli; Valéria Cunha Moreira; Ana Paula Nascimento de Lima; Debora Estadella; Alessandra Mussi Ribeiro",
+      "doi": "10.1007/s00406-026-02445-1",
+      "identifiers": {
+        "pmid": "43158917"
+      },
+      "draft_summary": "A research paper titled “Is the \"entourage effect\" supported by evidence? A systematic review of pharmacological interactions in cannabis studies.” was published in European archives of psychiatry and clinical neuroscience on 2026-12-09. Read the linked paper to verify its findings and limitations before writing a news report.",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Cannabis_sativa_Koehler_drawing.jpg/960px-Cannabis_sativa_Koehler_drawing.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Cannabis_sativa_Koehler_drawing.jpg",
+        "alt": "Cannabis sativa Koehler drawing",
+        "credit": "Walther Otto Müller",
+        "license": "Public domain",
+        "license_url": ""
+      }
+    },
     {
       "title": "In Vivo Imaging of Brain Monoamine Oxidase B, an Astrocytic Marker, in Cannabis Use Disorder.",
       "url": "https://pubmed.ncbi.nlm.nih.gov/43155466/",
@@ -70,6 +222,28 @@
         "credit": "Humoyun Mehridinov",
         "license": "CC BY-SA 4.0",
         "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    {
+      "title": "Behavioral and neurobiological effects of isolated and combined cannabidiol interventions in rodent models of autism spectrum disorder: A systematic review.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43160503/",
+      "source": "PubMed",
+      "published_at": "2026-12-09T00:00:00Z",
+      "article_language": "English",
+      "journal": "Pharmacology, biochemistry, and behavior",
+      "authors": "Bruna Rabelo Ribeiro Domingues; Gabriel Santos Félix; Maria Fernanda Lucena Bezerra; Priscila Medeiros; Renato Leonardo de Freitas",
+      "doi": "10.1016/j.pbb.2026.174310",
+      "identifiers": {
+        "pmid": "43160503"
+      },
+      "draft_summary": "A research paper titled “Behavioral and neurobiological effects of isolated and combined cannabidiol interventions in rodent models of autism spectrum disorder: A systematic review.” was published in Pharmacology, biochemistry, and behavior on 2026-12-09. Read the linked paper to verify its findings and limitations before writing a news report.",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Cannabis_sativa_phenological_stages.png/960px-Cannabis_sativa_phenological_stages.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Cannabis_sativa_phenological_stages.png",
+        "alt": "Cannabis sativa phenological stages",
+        "credit": "Original authors (see source)",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0"
       }
     },
     {
@@ -139,6 +313,28 @@
       }
     },
     {
+      "title": "CB2 cannabinoid receptor-specific therapeutic antibody agonists for treatment of chemotherapy-induced peripheral neuropathy.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43159570/",
+      "source": "PubMed",
+      "published_at": "2026-12-08T00:00:00Z",
+      "article_language": "English",
+      "journal": "Pain",
+      "authors": "Carlos Henrique Alves Jesus; Raghavender Gopireddy; Emily Sizemore; Jonah L Wirt; Swastik Sen; Richard Yu; Toshihiko Takeuchi; Lauren Schwimmer; Andrea G Hohmann",
+      "doi": "10.1097/j.pain.0000000000004144",
+      "identifiers": {
+        "pmid": "43159570"
+      },
+      "draft_summary": "A research paper titled “CB2 cannabinoid receptor-specific therapeutic antibody agonists for treatment of chemotherapy-induced peripheral neuropathy.” was published in Pain on 2026-12-08. Read the linked paper to verify its findings and limitations before writing a news report.",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Cannabis_sativa_plant_%2810%29.JPG/960px-Cannabis_sativa_plant_%2810%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Cannabis_sativa_plant_(10).JPG",
+        "alt": "Cannabis sativa plant (10)",
+        "credit": "Chmee2",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0"
+      }
+    },
+    {
       "title": "Annual Research Review: Cannabis use and cannabis vaping in adolescence: current trends, health concerns, and clinical implications.",
       "url": "https://pubmed.ncbi.nlm.nih.gov/43156099/",
       "source": "PubMed",
@@ -158,6 +354,50 @@
         "credit": "Original authors (see source)",
         "license": "CC BY 4.0",
         "license_url": "https://creativecommons.org/licenses/by/4.0"
+      }
+    },
+    {
+      "title": "Intranasal cannabidiol restricts glioblastoma progression and remodels the intratumoral microbiome and granulocytic microenvironment.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43148321/",
+      "source": "PubMed",
+      "published_at": "2026-12-07T00:00:00Z",
+      "article_language": "English",
+      "journal": "Biomedicine & pharmacotherapy = Biomedecine & pharmacotherapie",
+      "authors": "Lei P Wang; Bidhan Bhandari; Sahar Emami Naeini; James T Earwood; Brendan Marshall; Chandramohan Wakade; Ahmed El-Marakby; Jack C Yu; Ali S Arbab; Évila Lopes Salles; Babak Baban",
+      "doi": "10.1016/j.biopha.2026.120111",
+      "identifiers": {
+        "pmid": "43148321"
+      },
+      "draft_summary": "A research paper titled “Intranasal cannabidiol restricts glioblastoma progression and remodels the intratumoral microbiome and granulocytic microenvironment.” was published in Biomedicine & pharmacotherapy = Biomedecine & pharmacotherapie on 2026-12-07. Read the linked paper to verify its findings and limitations before writing a news report.",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Cannabis_sativa_plant_%283%29.JPG/960px-Cannabis_sativa_plant_%283%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Cannabis_sativa_plant_(3).JPG",
+        "alt": "Cannabis sativa plant (3)",
+        "credit": "Chmee2",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0"
+      }
+    },
+    {
+      "title": "Disrupting Cannabinoid Signaling Drives Metabolic Stress in Neuroendocrine Neoplasms.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43148833/",
+      "source": "PubMed",
+      "published_at": "2026-12-07T00:00:00Z",
+      "article_language": "English",
+      "journal": "Pharmacological research",
+      "authors": "Shani Avniel-Polak; Aviram Kogot-Levin; Ifat Abramovich; Bella Agranovich; Simona Grozinsky-Glasberg; David Polak",
+      "doi": "10.1016/j.phrs.2026.109819",
+      "identifiers": {
+        "pmid": "43148833"
+      },
+      "draft_summary": "A research paper titled “Disrupting Cannabinoid Signaling Drives Metabolic Stress in Neuroendocrine Neoplasms.” was published in Pharmacological research on 2026-12-07. Read the linked paper to verify its findings and limitations before writing a news report.",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Cannabis_sativa_plant_%284%29.JPG/960px-Cannabis_sativa_plant_%284%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Cannabis_sativa_plant_(4).JPG",
+        "alt": "Cannabis sativa plant (4)",
+        "credit": "Chmee2",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0"
       }
     }
   ]
